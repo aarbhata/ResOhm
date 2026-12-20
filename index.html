@@ -4,6 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ResOhm — Interactive Resistor Engineering Toolkit</title>
+  <meta name="description" content="ResOhm is an interactive resistor engineering toolkit: 3-to-6 band BBROYGBVGWGS colour decoding, 30-value student kit matching, thermal behaviour simulation, and reverse voltage divider solver." />
+  <meta name="author" content="Prajwal R Bhat" />
+  <meta property="og:title" content="ResOhm — Interactive Resistor Engineering Toolkit" />
+  <meta property="og:description" content="Decode colour bands, match 30-value student kit combinations, verify wattage safety, simulate thermal behaviour, and solve reverse voltage dividers." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aarbhata.github.io/ResOhm/" />
+  <meta name="twitter:card" content="summary" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z9BS447SRD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Z9BS447SRD', {
+      page_title: 'ResOhm — Home',
+      page_path: '/ResOhm/'
+    });
+  </script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1770,6 +1788,9 @@
             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               Every feature, layout decision, and workflow in ResOhm comes from my own ideas as an engineering student &mdash; alongside practical engineering concepts inspired from across the internet. The entire web application was <strong>vibe-coded using Gemini</strong> according to my exact preferences, feature specifications, and iterative feedback, running cleanly in the browser with zero backend dependencies.
             </p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-200/70 dark:border-slate-800">
+              <strong class="text-slate-700 dark:text-slate-300">Privacy Note:</strong> ResOhm uses anonymous, aggregated usage analytics to understand how tools are used and guide improvements. Uploaded resistor photos are processed entirely locally in your browser and never leave your device.
+            </p>
           </div>
 
           <!-- Feedback & Continuous Improvement Callout -->
@@ -2639,6 +2660,7 @@
     }
 
     function handleImageFile(file) {
+      trackResOhmEvent('photo_scanner_upload', { tool_id: 'c2v' });
       if (!file || !file.type.startsWith('image/')) return;
       const reader = new FileReader();
       reader.onload = (ev) => {
@@ -2691,9 +2713,32 @@
       if (chev) chev.classList.remove('rotate-180');
     }
 
+    function trackResOhmEvent(eventName, params = {}) {
+      try {
+        if (typeof gtag === 'function') {
+          gtag('event', eventName, params);
+        }
+      } catch (_) {}
+    }
+
+    const VIEW_ANALYTICS_META = {
+      menu:    { title: 'ResOhm — Home', path: '/ResOhm/', label: 'Home' },
+      c2v:     { title: 'ResOhm — Colour Code to Value', path: '/ResOhm/colour-to-value', label: 'Colour Code to Value' },
+      v2c:     { title: 'ResOhm — Value to Colour Code', path: '/ResOhm/value-to-colour', label: 'Value to Colour Code' },
+      thermal: { title: 'ResOhm — Thermal Behaviour Simulator', path: '/ResOhm/thermal-simulator', label: 'Thermal Behaviour Simulator' },
+      divider: { title: 'ResOhm — Reverse Voltage Divider Finder', path: '/ResOhm/voltage-divider', label: 'Reverse Voltage Divider Finder' },
+      about:   { title: 'ResOhm — About', path: '/ResOhm/about', label: 'About' }
+    };
+
     function switchView(viewName) {
+      const prevView = state.view;
       state.view = viewName;
       closeNavDropdown();
+      const meta = VIEW_ANALYTICS_META[viewName];
+      if (meta && prevView !== viewName) {
+        trackResOhmEvent('page_view', { page_title: meta.title, page_path: meta.path });
+        trackResOhmEvent('select_tool', { tool_name: meta.label, tool_id: viewName });
+      }
 
       ['menu', 'c2v', 'v2c', 'thermal', 'divider', 'about'].forEach(v => {
         const el = document.getElementById('view-' + v);
@@ -3887,6 +3932,7 @@
     }
 
     function startThermalAnimation(fromZero = false) {
+      trackResOhmEvent('thermal_sim_play', { tool_id: 'thermal' });
       const th = state.thermal;
       stopThermalAnimation();
       if (fromZero || th.simIdx >= 100) th.simIdx = 0;
@@ -4444,6 +4490,7 @@
       document.querySelectorAll('.div-preset-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const [vinStr, voutStr] = btn.dataset.divPreset.split(',');
+          trackResOhmEvent('divider_preset_select', { preset: btn.dataset.divPreset });
           state.divider.vin = vinStr;
           state.divider.voutTarget = voutStr;
           document.getElementById('div-vin-input').value = vinStr;
