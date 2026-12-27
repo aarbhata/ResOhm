@@ -1788,6 +1788,38 @@
             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               Every feature, layout decision, and workflow in ResOhm comes from my own ideas as an engineering student &mdash; alongside practical engineering concepts inspired from across the internet. The entire web application was <strong>vibe-coded using Gemini</strong> according to my exact preferences, feature specifications, and iterative feedback, running cleanly in the browser with zero backend dependencies.
             </p>
+            <div class="pt-2 space-y-3">
+              <h4 class="text-sm font-bold text-slate-900 dark:text-white">Tech Stack &amp; Tools</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="rounded-xl bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800 p-3.5 space-y-2">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Development &amp; Frontend</div>
+                  <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+                    <li><strong class="text-slate-900 dark:text-white">Gemini</strong> &mdash; Vibe-coding, physics models &amp; UI</li>
+                    <li><strong class="text-slate-900 dark:text-white">HTML5, CSS3 &amp; JS</strong> &mdash; Single-file app with Canvas &amp; SVG</li>
+                    <li><strong class="text-slate-900 dark:text-white">Tailwind CSS</strong> &mdash; Responsive layout &amp; theme</li>
+                    <li><strong class="text-slate-900 dark:text-white">Chart.js</strong> &mdash; Thermal behaviour plots</li>
+                    <li><strong class="text-slate-900 dark:text-white">Google Fonts</strong> &mdash; Inter &amp; JetBrains Mono</li>
+                  </ul>
+                </div>
+
+                <div class="rounded-xl bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800 p-3.5 space-y-2">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Hosting &amp; Version Control</div>
+                  <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+                    <li><strong class="text-slate-900 dark:text-white">GitHub</strong> &mdash; Public repository &amp; version history</li>
+                    <li><strong class="text-slate-900 dark:text-white">GitHub Pages</strong> &mdash; Free static HTTPS hosting</li>
+                  </ul>
+                </div>
+
+                <div class="rounded-xl bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800 p-3.5 space-y-2">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Feedback, Analytics &amp; Search</div>
+                  <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+                    <li><strong class="text-slate-900 dark:text-white">Google Apps Script</strong> &mdash; Serverless feedback relay</li>
+                    <li><strong class="text-slate-900 dark:text-white">Google Analytics 4</strong> &mdash; Usage &amp; tool analytics</li>
+                    <li><strong class="text-slate-900 dark:text-white">Google Search Console</strong> &mdash; Search indexing</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-200/70 dark:border-slate-800">
               <strong class="text-slate-700 dark:text-slate-300">Privacy Note:</strong> ResOhm uses anonymous, aggregated usage analytics to understand how tools are used and guide improvements. Uploaded resistor photos are processed entirely locally in your browser and never leave your device.
             </p>
@@ -1806,16 +1838,43 @@
                 <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                   ResOhm is an actively growing project with plenty of room for improvement. Whether you spot a bug, have an idea for a new resistor or circuit tool, or want to suggest UI refinements, your feedback is genuinely appreciated.
                 </p>
-                <a
-                  href="mailto:prajwalrbhat13@gmail.com?subject=ResOhm%20Feedback%20%2F%20Suggestion"
-                  class="mt-3.5 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors"
-                >
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="4" width="20" height="16" rx="2"/>
-                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-                  </svg>
-                  Send Feedback to prajwalrbhat13@gmail.com
-                </a>
+                <form id="fb-form" class="mt-4 space-y-3" novalidate>
+                  <!-- Hidden anti-spam honeypot -->
+                  <input id="fb-botcheck" type="text" name="botcheck" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <select id="fb-topic" aria-label="Feedback topic" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                      <option value="Feature Suggestion">Topic: Feature Suggestion</option>
+                      <option value="Bug Report">Topic: Bug Report</option>
+                      <option value="Accuracy / Calculation Feedback">Topic: Accuracy / Calculation Feedback</option>
+                      <option value="General Feedback">Topic: General Feedback</option>
+                    </select>
+                    <input id="fb-name" type="text" maxlength="100" placeholder="Your name (optional)" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  </div>
+
+                  <input id="fb-email" type="email" maxlength="120" placeholder="Your email (optional, if you'd like a reply)" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+
+                  <div>
+                    <textarea id="fb-message" rows="3" required placeholder="Write your suggestion, bug report, or idea here (maximum 300 words)..." class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2.5 text-xs sm:text-sm text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-y"></textarea>
+                    <div class="mt-1.5 flex items-center justify-between gap-2 text-[11px] font-medium">
+                      <span id="fb-word-used" class="text-slate-400 dark:text-slate-500">0 / 300 words</span>
+                      <span id="fb-word-left" class="font-semibold text-slate-500 dark:text-slate-400">300 words remaining</span>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-3 pt-0.5">
+                    <button id="fb-send-btn" type="submit" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
+                      <svg id="fb-send-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 2 11 13"/>
+                        <path d="m22 2-7 20-4-9-9-4 20-7z"/>
+                      </svg>
+                      <span id="fb-send-label">Send Feedback</span>
+                    </button>
+                  </div>
+
+                  <!-- Inline Status Banner -->
+                  <div id="fb-status" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-semibold"></div>
+                </form>
               </div>
             </div>
           </div>
@@ -1833,8 +1892,8 @@
               <div class="space-y-3">
                 <!-- Creator Name -->
                 <div class="flex items-center gap-3.5 p-3 rounded-xl bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800">
-                  <div class="w-9 h-9 rounded-lg bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 flex items-center justify-center shrink-0">
-                    <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
                       <circle cx="12" cy="7" r="4"/>
                     </svg>
@@ -1845,12 +1904,11 @@
                   </div>
                 </div>
 
-                <!-- Location -->
+                <!-- Location (Pin Logo) -->
                 <div class="flex items-center gap-3.5 p-3 rounded-xl bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800">
-                  <div class="w-9 h-9 rounded-lg bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
-                    <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
-                      <circle cx="12" cy="10" r="3"/>
+                  <div class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
                     </svg>
                   </div>
                   <div class="min-w-0">
@@ -1859,12 +1917,13 @@
                   </div>
                 </div>
 
-                <!-- Email -->
-                <a href="mailto:prajwalrbhat13@gmail.com" class="flex items-center gap-3.5 p-3 rounded-xl bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800 hover:border-red-300 dark:hover:border-red-500/50 hover:bg-red-50/40 dark:hover:bg-red-500/10 transition-colors group">
-                  <div class="w-9 h-9 rounded-lg bg-red-100 dark:bg-red-500/20 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
-                    <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="2" y="4" width="20" height="16" rx="2"/>
-                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                <!-- Email (Mail Logo) -->
+                <a href="mailto:prajwalrbhat13@gmail.com" data-smart-email="true" class="flex items-center gap-3.5 p-3 rounded-xl bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800 hover:border-red-300 dark:hover:border-red-500/50 hover:bg-red-50/40 dark:hover:bg-red-500/10 transition-colors group">
+                  <div class="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center shrink-0 shadow-xs">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="#EA4335" d="M2 6.5A2.5 2.5 0 0 1 4.5 4h15A2.5 2.5 0 0 1 22 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5v-11z" opacity="0.14"/>
+                      <path fill="none" stroke="#EA4335" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11z"/>
+                      <path fill="none" stroke="#EA4335" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/>
                     </svg>
                   </div>
                   <div class="min-w-0 flex-1">
@@ -1874,10 +1933,10 @@
                   <svg class="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M7 7h10v10"/></svg>
                 </a>
 
-                <!-- GitHub -->
+                <!-- GitHub (Official Octocat Logo) -->
                 <a href="https://github.com/aarbhata" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 p-3 rounded-xl bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-500 hover:bg-slate-100/70 dark:hover:bg-slate-800/80 transition-colors group">
-                  <div class="w-9 h-9 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 flex items-center justify-center shrink-0">
-                    <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <div class="w-10 h-10 rounded-xl bg-[#24292F] dark:bg-white text-white dark:text-[#24292F] flex items-center justify-center shrink-0 shadow-xs">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
                     </svg>
                   </div>
@@ -1888,10 +1947,10 @@
                   <svg class="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M7 7h10v10"/></svg>
                 </a>
 
-                <!-- LinkedIn -->
+                <!-- LinkedIn (Official Logo) -->
                 <a href="https://www.linkedin.com/in/prajwalrbhat" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 p-3 rounded-xl bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800 hover:border-sky-400 dark:hover:border-sky-500/60 hover:bg-sky-50/50 dark:hover:bg-sky-500/10 transition-colors group">
-                  <div class="w-9 h-9 rounded-lg bg-[#0A66C2] text-white flex items-center justify-center shrink-0">
-                    <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <div class="w-10 h-10 rounded-xl bg-[#0A66C2] text-white flex items-center justify-center shrink-0 shadow-xs">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
                     </svg>
                   </div>
@@ -1911,6 +1970,7 @@
           </div>
         </div>
       </div>
+
     </section>
 
   </main>
@@ -1935,7 +1995,7 @@
           About
         </button>
         <span class="text-slate-300 dark:text-slate-700">|</span>
-        <a href="mailto:prajwalrbhat13@gmail.com" title="Email Prajwal R Bhat" aria-label="Email" class="text-slate-500 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-400 transition-colors">
+        <a href="mailto:prajwalrbhat13@gmail.com" data-smart-email="true" title="Email Prajwal R Bhat" aria-label="Email" class="text-slate-500 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-400 transition-colors">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
         </a>
         <a href="https://github.com/aarbhata" target="_blank" rel="noopener noreferrer" title="GitHub: aarbhata" aria-label="GitHub" class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
@@ -2757,6 +2817,10 @@
       }
 
       if (viewName !== 'thermal') stopThermalAnimation();
+      if (viewName !== 'about') {
+        const fbSt = document.getElementById('fb-status');
+        if (fbSt) { fbSt.classList.add('hidden'); fbSt.textContent = ''; }
+      }
       if (viewName === 'c2v') renderC2V();
       if (viewName === 'v2c') renderV2C();
       if (viewName === 'thermal') {
@@ -4445,6 +4509,168 @@
       document.getElementById('menu-opt-divider').addEventListener('click', () => switchView('divider'));
       document.getElementById('menu-opt-about').addEventListener('click', () => switchView('about'));
       document.getElementById('footer-about-btn').addEventListener('click', () => switchView('about'));
+
+      // Direct In-Page Feedback Form (Google Apps Script + Live 300-Word Counter)
+      const RESOHM_EMAIL = 'prajwalrbhat13@gmail.com';
+      const RESOHM_FEEDBACK_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwGSp3_6m3zykxYODK8uGSGo_OEACsIr_V9NqYRriP4QWI8gZyYTJ0cyCyLuDneHztr/exec';
+      const FB_MAX_WORDS = 300;
+      const isMobileDevice = () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
+      const fbForm = document.getElementById('fb-form');
+      const fbMsgEl = document.getElementById('fb-message');
+      const fbWordUsedEl = document.getElementById('fb-word-used');
+      const fbWordLeftEl = document.getElementById('fb-word-left');
+      const fbSendBtn = document.getElementById('fb-send-btn');
+      const fbSendLabel = document.getElementById('fb-send-label');
+      const fbStatusEl = document.getElementById('fb-status');
+
+      const countWords = (text) => {
+        const trimmed = text.trim();
+        return trimmed ? trimmed.split(/\s+/).length : 0;
+      };
+
+      const updateFeedbackWordCounter = () => {
+        if (!fbMsgEl) return;
+        let words = fbMsgEl.value.trim() ? fbMsgEl.value.trim().split(/\s+/) : [];
+        if (words.length > FB_MAX_WORDS) {
+          // Trim cleanly to the exact 300th word
+          let seen = 0;
+          let cutIdx = fbMsgEl.value.length;
+          const re = /\S+/g;
+          let m;
+          while ((m = re.exec(fbMsgEl.value)) !== null) {
+            seen++;
+            if (seen === FB_MAX_WORDS) {
+              cutIdx = m.index + m[0].length;
+              break;
+            }
+          }
+          fbMsgEl.value = fbMsgEl.value.slice(0, cutIdx);
+          words = fbMsgEl.value.trim().split(/\s+/);
+        }
+
+        const used = words.length;
+        const left = Math.max(0, FB_MAX_WORDS - used);
+        if (fbWordUsedEl) fbWordUsedEl.textContent = `${used} / ${FB_MAX_WORDS} words`;
+        if (fbWordLeftEl) {
+          if (left === 0) {
+            fbWordLeftEl.textContent = `0 words remaining (${FB_MAX_WORDS}-word limit reached)`;
+            fbWordLeftEl.className = 'font-bold text-rose-600 dark:text-rose-400';
+          } else if (left <= 30) {
+            fbWordLeftEl.textContent = `${left} word${left === 1 ? '' : 's'} remaining`;
+            fbWordLeftEl.className = 'font-bold text-amber-600 dark:text-amber-400';
+          } else {
+            fbWordLeftEl.textContent = `${left} words remaining`;
+            fbWordLeftEl.className = 'font-semibold text-slate-500 dark:text-slate-400';
+          }
+        }
+      };
+
+      fbMsgEl?.addEventListener('input', updateFeedbackWordCounter);
+      updateFeedbackWordCounter();
+
+      let fbStatusTimer = null;
+
+      const clearFeedbackStatus = () => {
+        if (fbStatusTimer) {
+          clearTimeout(fbStatusTimer);
+          fbStatusTimer = null;
+        }
+        if (fbStatusEl) {
+          fbStatusEl.classList.add('hidden');
+          fbStatusEl.textContent = '';
+        }
+      };
+
+      const showFeedbackStatus = (type, text, autoHideMs = 0) => {
+        if (!fbStatusEl) return;
+        if (fbStatusTimer) {
+          clearTimeout(fbStatusTimer);
+          fbStatusTimer = null;
+        }
+        fbStatusEl.classList.remove('hidden');
+        if (type === 'success') {
+          fbStatusEl.className = 'rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30';
+        } else {
+          fbStatusEl.className = 'rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-500/30';
+        }
+        fbStatusEl.textContent = text;
+        if (autoHideMs > 0) {
+          fbStatusTimer = setTimeout(clearFeedbackStatus, autoHideMs);
+        }
+      };
+
+      // Ensure status banner never persists across reloads or bfcache restores
+      clearFeedbackStatus();
+      window.addEventListener('pageshow', clearFeedbackStatus);
+
+      fbForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const topic = document.getElementById('fb-topic')?.value || 'General Feedback';
+        const name = (document.getElementById('fb-name')?.value || '').trim();
+        const email = (document.getElementById('fb-email')?.value || '').trim();
+        const message = (fbMsgEl?.value || '').trim();
+        const botcheck = (document.getElementById('fb-botcheck')?.value || '').trim();
+
+        if (!message) {
+          showFeedbackStatus('error', 'Please write a short message before sending.');
+          fbMsgEl?.focus();
+          return;
+        }
+        if (countWords(message) > FB_MAX_WORDS) {
+          showFeedbackStatus('error', `Please keep your message within ${FB_MAX_WORDS} words.`);
+          return;
+        }
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showFeedbackStatus('error', 'Please enter a valid email address or leave the email field blank.');
+          return;
+        }
+
+        fbSendBtn.disabled = true;
+        fbSendLabel.textContent = 'Sending...';
+        fbStatusEl?.classList.add('hidden');
+
+        try {
+          const res = await fetch(RESOHM_FEEDBACK_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ topic, name, email, message, botcheck })
+          });
+          let ok = res.ok;
+          try {
+            const json = await res.json();
+            if (json && typeof json.ok === 'boolean') ok = json.ok;
+          } catch (_) {}
+
+          if (ok) {
+            showFeedbackStatus('success', 'Feedback sent! Thank you — your message has been delivered to Prajwal.', 10000);
+            fbForm.reset();
+            updateFeedbackWordCounter();
+            trackResOhmEvent('feedback_submit', { topic });
+          } else {
+            showFeedbackStatus('error', 'Could not send feedback right now. Please try again in a moment.');
+          }
+        } catch (err) {
+          showFeedbackStatus('error', 'Network error while sending. Please check your connection and try again.');
+        } finally {
+          fbSendBtn.disabled = false;
+          fbSendLabel.textContent = 'Send Feedback';
+        }
+      });
+
+      // Contact card & footer email links: Gmail Web on desktop, native Mail app on mobile
+      document.querySelectorAll('a[data-smart-email="true"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          if (!isMobileDevice()) {
+            e.preventDefault();
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(RESOHM_EMAIL)}&su=${encodeURIComponent('ResOhm — Inquiry / Feedback')}`;
+            trackResOhmEvent('feedback_click', { method: 'contact_gmail_web' });
+            window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+          } else {
+            trackResOhmEvent('feedback_click', { method: 'mobile_mailto' });
+          }
+        });
+      });
 
       // Mode 4: Reverse Voltage Divider Finder Controls
       const updateDivider = (resetSelection = true) => {
