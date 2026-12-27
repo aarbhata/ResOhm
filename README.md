@@ -1,5 +1,7 @@
 # ResOhm
 
+**Live Website:** [https://aarbhata.github.io/ResOhm/](https://aarbhata.github.io/ResOhm/)
+
 ResOhm is a browser-based resistor engineering toolkit created for electronics students, lab coursework, and hardware makers. It brings together colour-code lookup, student-kit circuit matching, power safety checks, and educational thermal modelling inside a single lightweight web application.
 
 ## Features
@@ -23,7 +25,25 @@ ResOhm is a browser-based resistor engineering toolkit created for electronics s
 
 ## Development & Authorship
 
-All features, workflows, and interface decisions in ResOhm are based on my own ideas as an engineering student, alongside practical concepts inspired by electronics tools across the web. The application was **vibe-coded using Gemini** according to my specifications, preferences, and iterative testing. The entire project runs client-side in a single `index.html` file with no backend dependencies.
+All features, workflows, and interface decisions in ResOhm are based on my own ideas as an engineering student, alongside practical concepts inspired by electronics tools across the web. The application was **vibe-coded using Gemini** according to my specifications, preferences, and iterative testing. The entire web app runs client-side in a single `index.html` file, paired with a lightweight serverless Google Apps Script relay for in-page feedback.
+
+## Tech Stack & Tools
+
+### Development & Frontend
+- **Gemini** — Vibe-coding, physics models, UI design, and iterative development.
+- **HTML5, CSS3 & Vanilla JavaScript** — Single-file (`index.html`) client-side architecture using **HTML5 Canvas** (photo scanner) and **inline SVG** (2D resistor models, thermal visualizer, and voltage divider schematic).
+- **Tailwind CSS** — Responsive layout, styling, and light/dark mode support.
+- **Chart.js** — Interactive temperature-vs-time and resistance-vs-temperature plots.
+- **Google Fonts** — `Inter` and `JetBrains Mono` typography.
+
+### Hosting & Version Control
+- **GitHub** — Public source repository, version history, and documentation.
+- **GitHub Pages** — Free static HTTPS hosting.
+
+### Feedback, Analytics & Search
+- **Google Apps Script** — Serverless in-page feedback relay delivering messages directly to email (with spam honeypot and 300-word limit).
+- **Google Analytics 4** — Aggregated usage and per-tool analytics.
+- **Google Search Console** — Site ownership verification and Google Search indexing.
 
 ## Usage
 
@@ -31,7 +51,7 @@ Open the hosted web link directly in any modern desktop or mobile browser, or do
 
 ## Feedback & Contact
 
-ResOhm is an actively maintained project with room to grow. Bug reports, feature ideas, and suggestions for improvement are always welcome.
+ResOhm is an actively maintained project with room to grow. Bug reports, feature ideas, and suggestions for improvement are always welcome via the in-page feedback form on the **About** page or directly by email.
 
 - **Creator & Maintainer:** Prajwal R Bhat
 - **Location:** Bengaluru, India
